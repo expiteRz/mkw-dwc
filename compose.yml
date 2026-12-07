@@ -1,6 +1,6 @@
 services:
   server:
-    image: golang:1.27.4-alpine
+    image: golang:alpine
     working_dir: /app
     volumes:
       - .:/app
