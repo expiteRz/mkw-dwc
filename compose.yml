@@ -1,0 +1,19 @@
+services:
+  server:
+    image: golang:1.27.4-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+      - go-mod-cache:/go/pkg/mod
+    ports:
+      - "80:80"
+      - "27900:27900"
+      - "27901:27901"
+      - "28910:28910"
+      - "29900:29900"
+      - "29901:29901"
+    command: go run .
+    restart: unless-stopped
+
+volumes:
+  go-mod-cache:
